@@ -1,0 +1,385 @@
+/* =========================================================
+   MyStyle – Personal Digital Wardrobe
+   Palette (client: cream, beige, white, soft brown)
+   ========================================================= */
+:root {
+  --cream: #faf6f0;
+  --beige: #eadfd2;
+  --beige-dark: #d8c7b4;
+  --white: #ffffff;
+  --brown: #8b6b4e;
+  --brown-dark: #5e4632;
+  --text: #3b2f27;
+  --text-muted: #6e5f53;
+  --success-text: #2e6b3a;
+  --success-bg: #eef6ee;
+  --error-text: #9b1c1c;
+  --error-bg: #fbecec;
+  --radius: 14px;
+  --radius-small: 10px;
+  --shadow: 0 2px 8px rgba(59, 47, 39, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  padding: 1.5rem 1rem 1rem;
+  text-align: center;
+}
+
+.site-title {
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  color: var(--brown-dark);
+}
+
+.site-tagline {
+  color: var(--text-muted);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  color: var(--brown-dark);
+}
+
+/* ---------- Form ---------- */
+.add-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--beige-dark);
+  border-radius: var(--radius-small);
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.help-text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--brown-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--beige);
+}
+
+.btn-primary {
+  justify-self: start;
+  background: var(--brown);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--brown-dark);
+  border-color: var(--brown-dark);
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.btn-delete {
+  border-color: var(--beige-dark);
+  color: var(--text);
+}
+
+.btn-danger {
+  width: 100%;
+  background: var(--brown-dark);
+  border-color: var(--brown-dark);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: var(--text);
+}
+
+/* Visible keyboard focus on every control */
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.filter-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- Feedback messages ---------- */
+.message:empty {
+  display: none;
+}
+
+.message {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.message--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-text);
+}
+
+.message--success::before {
+  content: "✓ ";
+}
+
+.message--error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-text);
+}
+
+.message--error::before {
+  content: "! ";
+}
+
+/* Field that failed validation */
+.is-invalid {
+  border-color: var(--error-text) !important;
+  border-width: 2px !important;
+}
+
+/* ---------- Toolbar: filters + Favorites Only ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--brown-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brown);
+}
+
+#wardrobe-message {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Empty states ---------- */
+.empty-state {
+  padding: 1.25rem;
+  border: 2px dashed var(--beige-dark);
+  border-radius: var(--radius);
+  background: var(--cream);
+  text-align: center;
+  font-weight: 600;
+}
+
+.empty-title {
+  font-size: 1.15rem;
+  color: var(--brown-dark);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Clothing groups and cards ---------- */
+.groups {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.group-title {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: var(--radius);
+}
+
+.card.is-favorite {
+  border-color: var(--brown);
+  background: #fffcf8;
+}
+
+.card-name {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.card-category {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.card-fav-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: 1200px;
+  margin: 1.25rem auto 2rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 640px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-danger {
+    width: auto;
+    justify-self: end;
+  }
+
+  .site-footer {
+    text-align: right;
+  }
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .add-panel {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-title {
+    font-size: 2.4rem;
+  }
+}

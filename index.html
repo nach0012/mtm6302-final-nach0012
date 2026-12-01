@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyStyle – Personal Digital Wardrobe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="site-title">MyStyle</h1>
+    <p class="site-tagline">Your wardrobe, your style</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- F1 Add clothes -->
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add Clothes</h2>
+
+      <form id="add-item-form" class="add-form" novalidate>
+        <div class="field">
+          <label for="item-name">Clothing name *</label>
+          <input type="text" id="item-name" name="item-name" placeholder="e.g. Cream sweater"
+                 autocomplete="off" aria-describedby="item-name-help">
+          <p id="item-name-help" class="help-text">Required. Up to 40 characters.</p>
+        </div>
+
+        <div class="field">
+          <label for="item-category">Category *</label>
+          <select id="item-category" name="item-category">
+            <option value="">Choose Top, Bottom or Shoes</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+            <option value="shoes">Shoes</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Item</button>
+
+        <!-- Feedback for F1: JavaScript will set the text and the
+             message--success or message--error class. Empty on the normal screen. -->
+        <p id="add-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- F2 Manage wardrobe + F5 Favorite items -->
+    <section class="panel wardrobe-panel" aria-labelledby="wardrobe-heading">
+      <h2 id="wardrobe-heading">My Wardrobe</h2>
+
+      <div class="toolbar">
+        <div id="filter-buttons" class="filters" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="top" aria-pressed="false">Tops</button>
+          <button type="button" class="filter-btn" data-filter="bottom" aria-pressed="false">Bottoms</button>
+          <button type="button" class="filter-btn" data-filter="shoes" aria-pressed="false">Shoes</button>
+        </div>
+
+        <label class="checkbox-label" for="favorites-only">
+          <input type="checkbox" id="favorites-only">
+          Favorites Only
+        </label>
+      </div>
+
+      <!-- Feedback for Delete / Clear Everything -->
+      <p id="wardrobe-message" class="message" role="status" aria-live="polite"></p>
+
+      <!-- Empty states (hidden on the normal screen; JavaScript will show the right one) -->
+      <div id="empty-wardrobe" class="empty-state" hidden>
+        <p class="empty-title">Welcome to MyStyle!</p>
+        <p>Your wardrobe is empty. Add your first clothing item!</p>
+      </div>
+      <p id="empty-filter" class="empty-state" hidden>No clothes in this category yet.</p>
+      <p id="empty-favorites" class="empty-state" hidden>No favorite items yet.</p>
+
+      <!-- Clothing cards. This representative content will be replaced by
+           cards drawn from saved data in renderWardrobe(). -->
+      <div id="wardrobe-list" class="groups">
+
+        <section class="group" aria-labelledby="group-top">
+          <h3 id="group-top" class="group-title">Tops</h3>
+          <ul class="card-list">
+            <li class="card is-favorite">
+              <div class="card-info">
+                <h4 class="card-name">Cream sweater</h4>
+                <p class="card-category">Top</p>
+                <p class="card-fav-label">♥ Favorite</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-1" aria-pressed="true">♥ Remove Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-1">Delete</button>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-info">
+                <h4 class="card-name">Black tee</h4>
+                <p class="card-category">Top</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-2" aria-pressed="false">♡ Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-2">Delete</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="group-bottom">
+          <h3 id="group-bottom" class="group-title">Bottoms</h3>
+          <ul class="card-list">
+            <li class="card">
+              <div class="card-info">
+                <h4 class="card-name">Blue jeans</h4>
+                <p class="card-category">Bottom</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-3" aria-pressed="false">♡ Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-3">Delete</button>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-info">
+                <h4 class="card-name">Beige skirt</h4>
+                <p class="card-category">Bottom</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-4" aria-pressed="false">♡ Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-4">Delete</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" aria-labelledby="group-shoes">
+          <h3 id="group-shoes" class="group-title">Shoes</h3>
+          <ul class="card-list">
+            <li class="card is-favorite">
+              <div class="card-info">
+                <h4 class="card-name">White sneakers</h4>
+                <p class="card-category">Shoes</p>
+                <p class="card-fav-label">♥ Favorite</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-5" aria-pressed="true">♥ Remove Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-5">Delete</button>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-info">
+                <h4 class="card-name">Brown boots</h4>
+                <p class="card-category">Shoes</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-small" data-action="favorite" data-id="c-6" aria-pressed="false">♡ Favorite</button>
+                <button type="button" class="btn btn-small btn-delete" data-action="delete" data-id="c-6">Delete</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <button type="button" id="clear-all-btn" class="btn btn-danger">Clear Everything</button>
+    <p class="help-text">Deletes all saved clothes. You will be asked to confirm.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
