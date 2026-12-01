@@ -72,12 +72,13 @@ The delete and Clear Everything confirmations use the browser's built-in `confir
 - Labels: every input and select has a visible `<label>`; actions use real `<button>` elements.
 - Browser console: no errors; `js/app.js` loads (comments only).
 
-**Published site check** (GitHub Pages): ☐ page loads ☐ styles load ☐ script loads with no console errors ☐ narrow and wide layouts checked
+**Published site check** (GitHub Pages, December 1): ☑ page loads ☑ styles load ☑ script loads with no console errors ☑ narrow and wide layouts checked
 
 ## 6. Client communication and decisions
 
 - Nov 24: client answered my clarification questions (group clothes by category in the All view, 40-character limit, always start on All with Favorites Only off). All are reflected in the prototype.
 - Nov 24: instructor-approved scope change, agreed by the client: remove the picture, Create an Outfit and Surprise Me; keep F1 and F2; favorites apply to clothing items (F5).
-- Prototype link shared with the client: ☐ date/time: ______ · response: ______
+- Dec 1, ~1:10 AM: shared the published prototype link with the client and asked for feedback.
+- Dec 1, ~4:25 PM: client replied that she likes the cream and brown colours and the overall design direction, and requested no changes. Decision: keep the current design and continue with the JavaScript for the final submission.
 
 Full log: [communication-log.md](communication-log.md)

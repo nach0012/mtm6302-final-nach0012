@@ -9,6 +9,7 @@ Summaries only; private messages and contact details are not published.
 | Nov 23, 2026, ~5:15 PM | Introduced myself to the client, summarized my understanding of the brief, and asked 5 clarification questions (Q1–Q5 below). | Nov 23, ~5:18 PM: client acknowledged and said she would answer after work. | Continued planning with working assumptions while waiting. |
 | Nov 24, 2026, ~12:20 AM | — | Client confirmed my understanding and answered Q1–Q5. Her main priority: keep the app simple, organized and easy to use. | Answers adopted (see below). |
 | Nov 24, 2026 | Instructor asked me to reduce the scope: remove the optional picture, F3 Create an outfit and F4 Surprise Me; keep F1 and F2; apply favorites to clothing items. | Nov 24, 2026: client agreed to the reduced scope. | Instructor-approved scope change. Required features are now F1 Add clothes, F2 Manage wardrobe, F5 Favorite items, plus Clear Everything. Plan, wireframes and tests updated; original brief kept in docs. |
+| Dec 1, 2026, ~1:10 AM | Shared the Milestone 3 prototype link and asked for feedback. | Dec 1, 2026, ~4:25 PM: client likes the cream and brown colours and the overall design direction; no changes requested. | Keep the current design; continue with the JavaScript for the final submission. |
 
 ## Clarification questions
 
