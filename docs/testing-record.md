@@ -34,13 +34,15 @@ Test IDs follow the Milestone 2 test plan. T15b and T19 were added during develo
 
 ## Published site (GitHub Pages)
 
+Tested manually in Google Chrome on December 15, 2026, after refreshing the deployed site. The developer reported that all five published-site tests passed.
+
 | ID | Starting condition | Action | Expected result | Actual result | Outcome |
 |---|---|---|---|---|---|
-| T18a | Live site, no saved data | Repeat T1 (add an item) | Same result as locally | | |
-| T18b | Live site, one item | Repeat T10 (favorite) | Same result as locally | | |
-| T18c | Live site, 3 items | Repeat T14 (refresh) | Same result as locally | | |
-| T18d | Live site | Repeat T15 (Clear Everything) and check the console (F12) | Same result; no console errors | | |
-| T18e | Live site on a phone | Repeat T17 | One column, no sideways scrolling | | |
+| T18a | Live site, no saved data | Repeat T1 (add an item) | Same result as locally | The clothing item appeared in the Tops group and the add action succeeded. | Pass |
+| T18b | Live site, one item | Repeat T10 (favorite) | Same result as locally | The item was marked as a favorite and the favorite control updated. | Pass |
+| T18c | Live site, 3 items | Repeat T14 (refresh) | Same result as locally | The saved clothing items and favorite selection remained after refresh. | Pass |
+| T18d | Live site | Repeat T15 (Clear Everything) and check the console (F12) | Same result; no console errors | The delete-all confirmation appeared; after confirming, the items were cleared and remained cleared after refresh. The Console showed no errors. | Pass |
+| T18e | Live site on a phone | Repeat T17 | One column, no sideways scrolling | The narrow-screen layout displayed as expected without horizontal scrolling. | Pass |
 
 ## Client acceptance
 
