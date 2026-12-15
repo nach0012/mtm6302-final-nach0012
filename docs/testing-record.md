@@ -34,7 +34,7 @@ Test IDs follow the Milestone 2 test plan. T15b and T19 were added during develo
 
 ## Published site (GitHub Pages)
 
-Tested manually in Google Chrome on December 15, 2026, after refreshing the deployed site. The developer reported that all five published-site tests passed.
+Tested manually in Google Chrome on December 10, 2026, after refreshing the deployed site. The developer reported that all five published-site tests passed.
 
 | ID | Starting condition | Action | Expected result | Actual result | Outcome |
 |---|---|---|---|---|---|
